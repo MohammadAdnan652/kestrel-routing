@@ -1,0 +1,8 @@
+,pred:Repairs,pred:Installs & Demo,pred:Filters & Consumables,pred:Billing,pred:Returns & Replacement,pred:Warranty Claims,pred:Product Advice
+true:Repairs,447,15,6,4,10,11,5
+true:Installs & Demo,20,270,3,7,8,7,6
+true:Filters & Consumables,14,5,168,3,6,7,4
+true:Billing,13,7,5,218,4,2,6
+true:Returns & Replacement,26,5,4,9,269,9,4
+true:Warranty Claims,19,11,3,5,9,208,4
+true:Product Advice,25,10,4,7,6,7,210

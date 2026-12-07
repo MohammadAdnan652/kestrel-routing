@@ -1,0 +1,7 @@
+# Kestrel data pack: customer data, must not be published (ops-policy s.10)
+data/
+reports/private/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc

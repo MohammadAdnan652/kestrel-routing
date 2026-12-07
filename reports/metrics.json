@@ -1,0 +1,248 @@
+{
+  "rows": {
+    "train": 10822,
+    "test": 2178
+  },
+  "bot_vs_final_all": {
+    "accuracy": 0.7717,
+    "macro_f1": 0.7836,
+    "n": 10822
+  },
+  "transfers_dist": {
+    "0": 8126,
+    "1": 1490,
+    "2": 1206
+  },
+  "transfers_per_misroute": 1.436,
+  "transfers_when_bot_right": 0.042,
+  "monthly_volume_train": 721.5,
+  "monthly_volume_test": 726.0,
+  "valid_window": {
+    "from": "2026-04-01",
+    "to": "2026-06-30",
+    "n": 2135
+  },
+  "valid_model_vs_final": {
+    "accuracy": 0.8384,
+    "macro_f1": 0.8378,
+    "n": 2135
+  },
+  "valid_model_ci95": [
+    0.8239,
+    0.8539
+  ],
+  "valid_bot_vs_final": {
+    "accuracy": 0.7667,
+    "macro_f1": 0.7795,
+    "n": 2135
+  },
+  "valid_mimic_vs_botlabel": {
+    "accuracy": 0.9564,
+    "macro_f1": 0.9539,
+    "n": 2135
+  },
+  "valid_mimic_vs_final": {
+    "accuracy": 0.7635,
+    "macro_f1": 0.7752,
+    "n": 2135
+  },
+  "valid_model_vs_botlabel": {
+    "accuracy": 0.7991,
+    "macro_f1": 0.8056,
+    "n": 2135
+  },
+  "valid_by_month": {
+    "2026-04": {
+      "n": 697,
+      "model": 0.8522,
+      "bot": 0.7891
+    },
+    "2026-05": {
+      "n": 734,
+      "model": 0.8392,
+      "bot": 0.7698
+    },
+    "2026-06": {
+      "n": 704,
+      "model": 0.8239,
+      "bot": 0.7415
+    }
+  },
+  "backtest_monthly": {
+    "2026-01": {
+      "n": 703,
+      "model": 0.8378,
+      "bot": 0.7824
+    },
+    "2026-02": {
+      "n": 688,
+      "model": 0.8285,
+      "bot": 0.7529
+    },
+    "2026-03": {
+      "n": 777,
+      "model": 0.8584,
+      "bot": 0.7876
+    },
+    "2026-04": {
+      "n": 697,
+      "model": 0.8522,
+      "bot": 0.7891
+    },
+    "2026-05": {
+      "n": 734,
+      "model": 0.8406,
+      "bot": 0.7698
+    },
+    "2026-06": {
+      "n": 704,
+      "model": 0.8239,
+      "bot": 0.7415
+    }
+  },
+  "backtest_mean_model": 0.84023,
+  "backtest_mean_bot": 0.77055,
+  "confidence_split": {
+    "threshold": 0.6,
+    "share_high": 0.8384,
+    "acc_high": 0.9575,
+    "acc_low": 0.2203
+  },
+  "vague": {
+    "share": 0.1438,
+    "acc_on_vague": 0.1954,
+    "acc_on_rest": 0.9464
+  },
+  "per_team_valid": {
+    "Repairs": {
+      "n": 498,
+      "model_recall": 0.898,
+      "bot_recall": 0.773
+    },
+    "Installs & Demo": {
+      "n": 321,
+      "model_recall": 0.841,
+      "bot_recall": 0.698
+    },
+    "Filters & Consumables": {
+      "n": 207,
+      "model_recall": 0.812,
+      "bot_recall": 0.836
+    },
+    "Billing": {
+      "n": 255,
+      "model_recall": 0.855,
+      "bot_recall": 0.859
+    },
+    "Returns & Replacement": {
+      "n": 326,
+      "model_recall": 0.825,
+      "bot_recall": 0.73
+    },
+    "Warranty Claims": {
+      "n": 259,
+      "model_recall": 0.803,
+      "bot_recall": 0.734
+    },
+    "Product Advice": {
+      "n": 269,
+      "model_recall": 0.781,
+      "bot_recall": 0.773
+    }
+  },
+  "top_confusions_valid": [
+    {
+      "true": "Returns & Replacement",
+      "pred": "Repairs",
+      "n": 26
+    },
+    {
+      "true": "Product Advice",
+      "pred": "Repairs",
+      "n": 25
+    },
+    {
+      "true": "Installs & Demo",
+      "pred": "Repairs",
+      "n": 20
+    },
+    {
+      "true": "Warranty Claims",
+      "pred": "Repairs",
+      "n": 19
+    },
+    {
+      "true": "Repairs",
+      "pred": "Installs & Demo",
+      "n": 15
+    },
+    {
+      "true": "Filters & Consumables",
+      "pred": "Repairs",
+      "n": 14
+    },
+    {
+      "true": "Billing",
+      "pred": "Repairs",
+      "n": 13
+    },
+    {
+      "true": "Repairs",
+      "pred": "Warranty Claims",
+      "n": 11
+    }
+  ],
+  "rupees": {
+    "cost_per_misroute": 698,
+    "bot_misroute_cost_month": 118221,
+    "model_misroute_cost_month": 81888,
+    "licence_month": 26667,
+    "saving_month": 63000,
+    "saving_year": 756000,
+    "run_cost_month": 0
+  },
+  "workload_recent_3m": {
+    "Repairs": {
+      "requests_per_month": 166.0,
+      "median_hours_to_resolve": 9.4
+    },
+    "Installs & Demo": {
+      "requests_per_month": 107.0,
+      "median_hours_to_resolve": 10.2
+    },
+    "Filters & Consumables": {
+      "requests_per_month": 69.0,
+      "median_hours_to_resolve": 9.2
+    },
+    "Billing": {
+      "requests_per_month": 85.0,
+      "median_hours_to_resolve": 9.4
+    },
+    "Returns & Replacement": {
+      "requests_per_month": 108.7,
+      "median_hours_to_resolve": 9.9
+    },
+    "Warranty Claims": {
+      "requests_per_month": 86.3,
+      "median_hours_to_resolve": 9.7
+    },
+    "Product Advice": {
+      "requests_per_month": 89.7,
+      "median_hours_to_resolve": 10.7
+    }
+  },
+  "negative_durations": {
+    "raw": 1140,
+    "after_utc_fix": 0
+  },
+  "test_pred_dist": {
+    "Repairs": 577,
+    "Installs & Demo": 321,
+    "Returns & Replacement": 300,
+    "Billing": 272,
+    "Warranty Claims": 261,
+    "Product Advice": 254,
+    "Filters & Consumables": 193
+  },
+  "test_share_low_conf": 0.1648
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel request router</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#dfe3ea; --accent:#0f6e5c; --warn:#a35a00; --bg:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:40px auto; padding:0 20px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  p.sub { color:var(--muted); margin:0 0 24px; }
+  form, .result { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+  textarea, select { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  textarea { min-height:84px; resize:vertical; }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px; }
+  button { margin-top:16px; background:var(--accent); color:#fff; border:0; border-radius:6px; padding:10px 18px; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .examples { margin-top:10px; font-size:13px; color:var(--muted); }
+  .examples a { color:var(--accent); cursor:pointer; margin-right:10px; }
+  .result { margin-top:16px; display:none; }
+  .team { font-size:22px; font-weight:600; }
+  .conf { color:var(--muted); }
+  .flag { display:inline-block; margin-top:8px; padding:2px 8px; border-radius:4px; background:#fff3e0; color:var(--warn); font-size:13px; }
+  ul { margin:10px 0 0; padding-left:20px; }
+  .alt { color:var(--muted); font-size:13px; margin-top:10px; }
+  .err { color:#b00020; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kestrel request router</h1>
+  <p class="sub">Paste a customer's opening message. The router suggests the team and says why.</p>
+  <form id="f">
+    <label for="t">Customer message</label>
+    <textarea id="t" required placeholder="e.g. water purifier leaking from bottom, paid on UPI"></textarea>
+    <div class="examples">Try:
+      <a data-ex="water purifier leaking water from bottom, already paid in full|Water Purifier|in_warranty|whatsapp">paid + fault</a>
+      <a data-ex="please call back regarding water purifier|Water Purifier|in_warranty|ivr">call me back</a>
+      <a data-ex="charged twice for my air fryer|Air Fryer|in_warranty|email">double charge</a>
+      <a data-ex="need replacement filter for purifier|Water Purifier|shield|chat">filter</a>
+    </div>
+    <div class="row">
+      <div><label for="p">Product</label>
+        <select id="p"><option>Air Fryer</option><option>Ceiling Fan</option><option>Induction Cooktop</option><option>Mixer Grinder</option><option>Robot Vacuum</option><option>Room Heater</option><option selected>Water Purifier</option></select></div>
+      <div><label for="w">Warranty</label>
+        <select id="w"><option value="in_warranty">In warranty</option><option value="shield">Kestrel Shield</option><option value="out_of_warranty">Out of warranty</option></select></div>
+      <div><label for="c">Channel</label>
+        <select id="c"><option value="chat">Chat</option><option value="whatsapp">WhatsApp</option><option value="ivr">IVR</option><option value="email">Email</option></select></div>
+    </div>
+    <button id="b" type="submit">Route request</button>
+  </form>
+  <div class="result" id="r"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-ex]').forEach(a => a.onclick = () => {
+  const [t,p,w,c] = a.dataset.ex.split('|'); $('t').value=t; $('p').value=p; $('w').value=w; $('c').value=c;
+});
+$('f').onsubmit = async e => {
+  e.preventDefault(); const r=$('r'); $('b').disabled=true; r.style.display='block'; r.textContent='Routing…';
+  try {
+    const res = await fetch('/route', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({request_text:$('t').value, product_family:$('p').value, warranty_status:$('w').value, channel:$('c').value})});
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || res.status);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    r.innerHTML = `<div class="team">${esc(d.team)}</div>
+      <div class="conf">Confidence ${(d.confidence*100).toFixed(0)}%</div>
+      ${d.needs_check ? '<span class="flag">Check on pickup</span>' : ''}
+      <ul>${d.reasons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="alt">Next most likely: ${d.alternatives.map(a=>`${esc(a.team)} (${(a.probability*100).toFixed(0)}%)`).join(', ')}</div>
+      ${d.second_opinion ? `<div class="alt">Second opinion: ${esc(d.second_opinion.used ? d.second_opinion.team : d.second_opinion.note)}</div>` : ''}`;
+  } catch (err) { r.innerHTML = `<span class="err">Could not route: ${err.message}</span>`; }
+  $('b').disabled=false;
+};
+</script>
+</body>
+</html>
